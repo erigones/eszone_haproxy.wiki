@@ -5,7 +5,7 @@ Is a Django project covering build, generation, validation and deployment proces
 A typical use case may include this Django project placed within a HaProxy virtual machine template labeling it a 'loadbalancer'. With the created template you can spawn virtual machines for your customers and then provide them with ways to configure it as they demand later on without need to access a virtual machine using ssh.
 
 ## Table of content
-1. Installation
+1. [Installation](https://github.com/erigones/eszone_haproxy/wiki/Installation)
 2. Basic usage
 3. API processes
     1. Build
