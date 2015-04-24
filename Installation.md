@@ -9,7 +9,7 @@ If you do not have pip installed. Run following command based on your distributi
 Ubuntu/Debian: <pre>apt-get install python-pip</pre>
 Fedora/RHEL: <pre>yum install python-pip</pre>
 
-After this, install python-virtualenv package to have a tool for creating separate virtual python environments:
+After this, install python-virtualenv package to have a tool for creating separate virtual Python environments:
 
 Ubuntu/Debian: <pre>apt-get install python-virtualenv</pre>
 Fedora/RHEL: <pre>yum install python-virtualenv</pre>
@@ -26,5 +26,6 @@ All following steps, present in this section, are required on a server, which wi
 
 1. Create directory, where will API application reside: <pre>mkdir -p /var/www/api-haproxy</pre>
 2. Recursively clone the application into the created directory: <pre>git clone --recursive https://github.com/erigones/eszone_haproxy.git /var/www/api-haproxy</pre>
-3. Create virtual environment:
-    * First, install 
+3. Create virtual environment: <pre>virtualenv -p python2.7 /var/www/api-haproxy/env</pre>
+4. Source into the newly created virtual environment: <pre>source /var/www/api-haproxy/env/bin/activate</pre>
+5. Install required Python modules: <pre>pip install -r /var/www/api-haproxy/requirements.txt</pre>
