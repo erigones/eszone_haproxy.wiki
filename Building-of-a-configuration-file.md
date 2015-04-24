@@ -4,7 +4,7 @@ To start deploying some configuration files, we first need to build/create them.
 
 ##Getting documentation *OPTIONS*
 
-Huge advantage of a Django framework is by default enabled **OPTION** HTTP method in each view, which will bring you up some useful information about its view. In the following preview is an example of such an information:
+Huge advantage of a Django framework is by default enabled **OPTIONS** HTTP method in each view, which will bring you up some useful information about its view. In the following preview is an example of such an information:
 
 <pre>http OPTIONS http://192.168.1.10:8080/v1/haproxy/section/</pre>
 <pre>HTTP/1.1 200 OK
