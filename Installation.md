@@ -30,6 +30,12 @@ All following steps, present in this section, are required on a server, which wi
 4. Source into the newly created virtual environment: <pre>source /var/www/api-haproxy/env/bin/activate</pre>
 5. Install required Python modules: <pre>pip install -r /var/www/api-haproxy/requirements.txt</pre>
 
+###Migrating database schema
+
+Regardless of fact if you plan to use production or development environment, you should migrate a database after completing previous steps and changing values in a settings file based on your taste. To migrate a database schema, simply run following command when sourced into virtualenv and you are located in an application root directory:
+
+<pre>python manage.py migrate</pre>
+
 ###Development environment
 
 After this step, if you have no intent to run application in a production environment, you are all done. To bring up a development server shipped with a Django, you can use following steps:
