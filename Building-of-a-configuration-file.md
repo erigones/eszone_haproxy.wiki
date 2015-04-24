@@ -2,7 +2,7 @@
 
 To start deploying some configuration files, we first need to build/create them. In this section, we will build simple HaProxy configuration file only to cover usage and explain functionality of each API call exposed to an user.
 
-##Getting documentation *OPTIONS*
+##Getting documentation - *OPTIONS*
 
 Huge advantage of a Django framework is by default enabled **OPTIONS** HTTP method in each view, which will bring you up some useful information about its view. In the following preview is an example of such an information:
 
@@ -27,7 +27,7 @@ Vary: Accept
 }
 </pre>
 
-##Submitting configuration blocks *POST*
+##Submitting configuration blocks - *POST*
 
 Now its time to post some configuration blocks. Important part of eszone\_haproxy project is the api-haproxy submodule, which introduces main functionality. Its logic is to store information separated by sections representing real sections of a HaProxy configuration file to a database. Stored sections are stored in a serialized JSON representation and encoded to a Base64 format.
 
@@ -51,7 +51,7 @@ Vary: Accept
 }
 </pre>
 
-##Listing only specific or all sections *GET*
+##Listing only specific or all sections - *GET*
 
 To get a list of all submitted sections, execute following command:
 <pre>http GET http://192.168.1.10:8080/v1/haproxy/section/</pre>
@@ -59,7 +59,7 @@ To get a list of all submitted sections, execute following command:
 To get details of a specific section, append its checksum to a request URL:
 <pre>http GET http://192.168.1.10:8080/v1/haproxy/section/cec19923e9a3df28f2730ae5e0ff3a79/</pre>
 
-##Using old configuration blocks *PUT*
+##Using old configuration blocks - *PUT*
 
 Every non-named section or a section with a unique name appears in a configuration file only once. If you replaced any configuration block with a newer version and wants to return to its previous version, you can simply 'touch' it, updating its modification time similalry to unix touch utility.
 
