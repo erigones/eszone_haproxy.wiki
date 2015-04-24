@@ -13,6 +13,9 @@ Throughout the wiki pages describing each of the processes, we will build simple
 
 Continue to a specific process:
 1. [Build](https://github.com/erigones/eszone_haproxy/wiki/Building-of-a-configuration-file)
+
 2. [Creation](https://github.com/erigones/eszone_haproxy/wiki/Generating-configuration-file)
+
 3. [Validation](https://github.com/erigones/eszone_haproxy/wiki/Validating-configuration-file) 
+
 4. [Deployment](https://github.com/erigones/eszone_haproxy/wiki/Deploying-configuration-file)
