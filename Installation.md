@@ -29,3 +29,15 @@ All following steps, present in this section, are required on a server, which wi
 3. Create virtual environment: <pre>virtualenv -p python2.7 /var/www/api-haproxy/env</pre>
 4. Source into the newly created virtual environment: <pre>source /var/www/api-haproxy/env/bin/activate</pre>
 5. Install required Python modules: <pre>pip install -r /var/www/api-haproxy/requirements.txt</pre>
+
+###Development environment
+
+After this step, if you have no intent to run application in a production environment, you are all done. To bring up a development server shipped with a Django, you can use following steps:
+
+1. Change directory to where the application resides: <pre>cd /var/www/api-haproxy</pre>
+2. Source into virtual environment: <pre>source env/bin/activate</pre>
+3. Run development server: <pre>python manage.py runserver 0.0.0.0:8080</pre>
+
+###Production environment
+
+To run the application using a production ready server, you can follow next steps present in this part of a page. These steps cover only simple deployment with uwsgi web server. To deploy more complex setups like an uwsgi web server in an emperor mode, consult documentation pages of server of your choice.
