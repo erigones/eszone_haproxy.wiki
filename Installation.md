@@ -40,4 +40,24 @@ After this step, if you have no intent to run application in a production enviro
 
 ###Production environment
 
-To run the application using a production ready server, you can follow next steps present in this part of a page. These steps cover only simple deployment with uwsgi web server. To deploy more complex setups like an uwsgi web server in an emperor mode, consult documentation pages of server of your choice.
+To run the application using a production ready server, you can follow next steps present in this section. These steps cover only simple deployment with uwsgi web server. To deploy more complex setups like an uwsgi web server in an emperor mode, consult documentation pages of server of your choice.
+
+1. First, change directory to where the application resides: <pre>cd /var/www/api-haproxy</pre> 
+2. Source into virtual environment: <pre>source env/bin/activate</pre>
+3. Install uwsgi using pip: <pre>pip install uwsgi</pre>
+Note: *If installation fails, you are probably missing python-dev package.*
+
+4. Create simple configuration file called haproxy.ini with following content: <pre>
+[uwsgi]
+chdir=/var/www/api-haproxy
+module=eszone_haproxy.wsgi:application
+master=True
+socket=0.0.0.0:8080
+pidfile=/tmp/api-haproxy-master.pid
+max-requests=5000
+daemonize=/var/log/uwsgi/api-haproxy.log
+</pre>
+
+5. Run server: <pre>uwsgi --ini haproxy.ini</pre>
+
+After this, you are all done ! Proceed to next page, which describes how to operate with an API.
