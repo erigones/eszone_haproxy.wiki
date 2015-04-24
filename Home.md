@@ -9,10 +9,9 @@ Further wiki pages will assume that API is installed on local IP address "192.16
 
 ## Table of content
 1. [Installation](https://github.com/erigones/eszone_haproxy/wiki/Installation)
-2. Basic usage
-3. API processes
+2. [API processes](https://github.com/erigones/eszone_haproxy/wiki/API-processes)
     1. Build
     2. Generation
     3. Validation 
     4. Deployment
-4. Authentication
+3. Authentication
