@@ -66,4 +66,4 @@ daemonize=/var/log/uwsgi/api-haproxy.log
 
 5. Run server: <pre>uwsgi --ini haproxy.ini</pre>
 
-After this, you are all done ! Proceed to next page, which describes how to operate with an API.
+After this, you are all done ! Do not forget to use some production ready database system and disable debug in a settings file. Proceed to next page, which describes how to operate with an API.
