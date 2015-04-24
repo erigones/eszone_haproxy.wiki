@@ -4,6 +4,9 @@ Is a Django project covering build, generation, validation and deployment proces
 
 A typical use case may include this Django project placed within a HaProxy virtual machine template labeling it a 'loadbalancer'. With the created template you can spawn virtual machines for your customers and then provide them with ways to configure it as they demand later on without need to access a virtual machine using ssh.
 
+Further wiki pages will assume that API is installed on local IP address "192.168.1.10" listening on a port 8080. This is an IP address and port combination used only for example purposes. You should verify networking configuration of your machine before proceeding to hands on examples. All examples are simulated using [httpie](https://pypi.python.org/pypi/httpie) application as a client.
+
+
 ## Table of content
 1. [Installation](https://github.com/erigones/eszone_haproxy/wiki/Installation)
 2. Basic usage
