@@ -12,10 +12,8 @@ Each of the above mentioned processes usually consists of one or more steps, whi
 Throughout the wiki pages describing each of the processes, we will build simple HaProxy configuration file, which we will later generate into regular file, validate and finally deploy to a production. Also, httpie application will be used as a client, assuming that API is running at http://192.168.1.10:8080/. 
 
 Continue to a specific process:
+
 1. [Build](https://github.com/erigones/eszone_haproxy/wiki/Building-of-a-configuration-file)
-
 2. [Creation](https://github.com/erigones/eszone_haproxy/wiki/Generating-configuration-file)
-
 3. [Validation](https://github.com/erigones/eszone_haproxy/wiki/Validating-configuration-file) 
-
 4. [Deployment](https://github.com/erigones/eszone_haproxy/wiki/Deploying-configuration-file)
