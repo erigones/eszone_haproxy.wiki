@@ -52,7 +52,7 @@ Note: *If installation fails, you are probably missing python-dev package.*
 chdir=/var/www/api-haproxy
 module=eszone_haproxy.wsgi:application
 master=True
-socket=0.0.0.0:8080
+http=0.0.0.0:8080
 pidfile=/tmp/api-haproxy-master.pid
 max-requests=5000
 daemonize=/var/log/uwsgi/api-haproxy.log
