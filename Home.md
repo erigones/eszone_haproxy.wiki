@@ -1,6 +1,6 @@
 #eszone\_haproxy
 ## Introduction
-Is a Django project covering build, generation, validation and deployment processes of a HaProxy configuration file lifecycle with common API calls. Project is developed as part of a Bachelor's thesis about NFV (Network Functions Virtualization) and divided into two main parts, first being called api\_core and second api\_haproxy. Submodule api\_core provides common functionality like an authentication and various exceptions, while submodule api\_haproxy covers all of the earlier mentioned functionality needed to deploy HaProxy configuration file into production.
+Eszone\_haproxy is a Django project covering build, generation, validation and deployment processes of a HaProxy configuration file lifecycle with common API calls. Project is developed as part of a Bachelor's thesis about NFV (Network Functions Virtualization) and divided into two main parts, first being called api\_core and second api\_haproxy. Submodule api\_core provides common functionality like an authentication and various exceptions, while submodule api\_haproxy covers all of the earlier mentioned functionality needed to deploy HaProxy configuration file into production.
 
 A typical use case may include this Django project placed within a HaProxy virtual machine template labeling it a 'loadbalancer'. With the created template you can spawn virtual machines for your customers and then provide them with ways to configure it as they demand later on without need to access a virtual machine using ssh.
 
