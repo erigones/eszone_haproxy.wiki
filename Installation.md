@@ -15,4 +15,4 @@ Fedora/RHEL: <pre>yum install python-pip</pre>
 
 ##Install API service
 
-All following steps, present in this section, are required on a server, which will expose API service to a client. With a help from a python-pip package, which installation is covered in a [previous section](), is installation covered in this section distribution independent. 
+All following steps, present in this section, are required on a server, which will expose API service to a client. With a help from a python-pip package, which installation is covered in a [previous section](https://github.com/erigones/eszone_haproxy/wiki/Installation#install-httpie), is installation covered in this section distribution independent. 
