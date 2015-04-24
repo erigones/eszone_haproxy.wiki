@@ -28,3 +28,25 @@ Vary: Accept
 </pre>
 
 ##Submitting configuration blocks
+
+Now its time to post some configuration blocks. Important part of eszone\_haproxy project is the api-haproxy submodule, which introduces main functionality. Its logic is to store information separated by sections representing real sections of a HaProxy configuration file to a database. Stored sections are stored in a serialized JSON representation and encoded to a Base64 format.
+
+<pre>http POST http://192.168.1.10:8080/v1/haproxy/section/ section=global configuration='{"daemon": "", "maxconn": 256}'</pre>
+
+<pre>http POST http://192.168.1.10:8080/v1/haproxy/section/ section=defaults configuration='{"mode": "http", "timeout": "connect 5000ms", "timeout": "client 50000ms", "timeout": "server 50000ms"}'</pre>
+
+<pre>http POST http://192.168.1.10:8080/v1/haproxy/section/ section=frontend section_name=http-in configuration='{"bind": "*:80", "default_backend": "webservers"}'</pre>
+
+<pre>http POST http://192.168.1.10:8080/v1/haproxy/section/ section=backend section_name=webservers configuration='{"option": "httpchk GET /health-check", "server": "s1 backend01.example.org:8000 maxconn 32", "server": "s2 backend02.example.org:8000 maxconn 32"}'</pre>
+
+You should get answer to every **POST** request you made. Answer should starts with *HTTP/1.1 201 CREATED* header and contain a checksum (unique identifier) of a newly created section. Whole answer looks like:
+
+<pre>HTTP/1.1 201 CREATED
+Allow: GET, POST, PUT, HEAD, OPTIONS
+Content-Type: application/json
+Vary: Accept
+
+{
+    "checksum": "cec19923e9a3df28f2730ae5e0ff3a79"
+}
+</pre>
