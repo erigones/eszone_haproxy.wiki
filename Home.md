@@ -14,4 +14,4 @@ Further wiki pages will assume that API is installed on local IP address "192.16
     2. [Creation](https://github.com/erigones/eszone_haproxy/wiki/Generating-configuration-file)
     3. [Validation](https://github.com/erigones/eszone_haproxy/wiki/Validating-configuration-file) 
     4. [Deployment](https://github.com/erigones/eszone_haproxy/wiki/Deploying-configuration-file)
-3. Authentication
+3. [Authentication](https://github.com/erigones/eszone_haproxy/wiki/Authentication)
