@@ -6,14 +6,14 @@ Authentication is not forgotten in this project, although there is expectation t
 
 Currently, authentication from the api\_core sub module is not integrated into api\_haproxy sub module at all. So, if you want to authenticate every request made against HAProxy processes, you need to slightly modify source code. This modification is covered below:
 
-1. Import permissions and authentication modules by adding following lines to the top of a api\_haproxy/views.py file:
+- Import permissions and authentication modules by adding following lines to the top of a api\_haproxy/views.py file:
 
 ```python
 from rest_framework.permissions import IsAuthenticated
 from api_core.authentication import SimpleTokenAuthentication
 ```
 
-2. Add permissions and authentication classes as attributes to each APIView you want to authenticate. For example:
+- Add permissions and authentication classes as attributes to each APIView you want to authenticate. For example:
 
 ```python
 class TestAuthView(APIView):
