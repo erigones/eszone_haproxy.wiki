@@ -39,4 +39,4 @@ If you decide to proceed, you need to generate configuration blocks into a regul
 
 <pre>http POST http://192.168.1.10:8080/v1/haproxy/configuration/generate/</pre>
 
-After this, file specified by a directive HAPROXY_CONFIG_DEV_PATH will be created with newest configuration blocks. Mentioned directive can be found in a settings file located at api_haproxy/settings.py, which resides in eszone\_haproxy project.
+After this, file specified by a directive HAPROXY_CONFIG_DEV_PATH will be created with newest configuration blocks. Mentioned directive can be found in a [settings file](https://github.com/erigones/api_haproxy/blob/master/settings.py) located at api_haproxy/settings.py, which resides in eszone\_haproxy project.
