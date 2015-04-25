@@ -21,25 +21,20 @@ class TestAuthView(APIView):
     permission_classes = (IsAuthenticated, )
 ```
 
-##Getting documentation - OPTIONS
-
-##Managing tokens - GET/POST/PUT/DELETE
-
 ##Authenticating
 
 From now on, you can make HTTP requests with an authentication.token field in them, assuming you have created first token by a hand. Example request would be:
 
 <pre>http GET http://192.168.1.10:8080/v1/authentication-token/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
 
-If you do not havegeneration of a master token is accessible after running `python manage.py migrate` and submoduling an api\_core app.
+If you do not have any token created yet, you can simply generate it by an included tool called 'generate_token.py'. To generate token, source into virtual environment and then run:
+<pre>python generate_token.py</pre>
 
-`python manage.py shell`
+##Managing tokens - GET/POST/PUT/DELETE
 
-then, enter below listed commands in a sequence
+We will use previously generated string 'e4f328ef-a5ec-4964-9141-65839f380c29' as our example token. You should generate your own token first as described in [early section](https://github.com/erigones/eszone_haproxy/wiki/Authentication#Authenticating) before proceeding. 
 
-```python
-    > from api_core.models import SimpleTokenAuthModel
-    > token = SimpleTokenAuthModel()
-    > token.save()
-    > print token.token_uuid
-```
+To get a list of all tokens or only information about specific token, you should make request using **GET** method against URL <a>http://192.168.1.10:8080/v1/authentication-token/</a>. If you need specific token, simply append its uuid to a requested URL. Whole API calls would be as follows:
+
+List of all tokens:<pre>http GET http://192.168.1.10:8080/v1/authentication-token/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
+Preview of a specific token:<pre>http GET http://192.168.1.10:8080/v1/authentication-token/e4f328ef-a5ec-4964-9141-65839f380c29 authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
