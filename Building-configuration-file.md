@@ -1,6 +1,6 @@
 #Building configuration file
 
-To start deploying some configuration files, we first need to build/create them. In this section, we will build simple HaProxy configuration file only to cover usage and explain functionality of each API call exposed to an user.
+To start deploying some configuration files, we first need to build/create them. In this section, we will build simple HAProxy configuration file only to cover usage and explain functionality of each API call exposed to an user.
 
 ##Getting documentation - OPTIONS
 
@@ -29,7 +29,7 @@ Vary: Accept
 
 ##Submitting configuration blocks - POST
 
-Now its time to post some configuration blocks. Important part of eszone\_haproxy project is the api-haproxy submodule, which introduces main functionality. Its logic is to store information separated by sections representing real sections of a HaProxy configuration file to a database. Stored sections are stored in a serialized JSON representation and encoded to a Base64 format.
+Now its time to post some configuration blocks. Important part of eszone\_haproxy project is the api-haproxy submodule, which introduces main functionality. Its logic is to store information separated by sections representing real sections of a HAProxy configuration file to a database. Stored sections are stored in a serialized JSON representation and encoded to a Base64 format.
 
 <pre>http POST http://192.168.1.10:8080/v1/haproxy/section/ section=global configuration='{"daemon": "", "maxconn": 256}'</pre>
 
