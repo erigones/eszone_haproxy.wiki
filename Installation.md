@@ -32,7 +32,7 @@ All following steps, present in this section, are required on a server, which wi
 
 ###Migrating database schema
 
-Regardless of fact if you plan to use production or development environment, you should migrate a database after completing previous steps and changing values in a settings file based on your taste. To migrate a database schema, simply run following command when sourced into virtualenv and you are located in an application root directory:
+Regardless of fact if you plan to use production or development environment, you should migrate a database after completing previous steps and changing values in a [settings file](https://github.com/erigones/api_haproxy/blob/master/settings.py) based on your taste. To migrate a database schema, simply run following command when sourced into virtualenv and you are located in an application root directory:
 
 <pre>python manage.py migrate</pre>
 
@@ -66,4 +66,4 @@ daemonize=/var/log/uwsgi/api-haproxy.log
 
 5. Run server: <pre>uwsgi --ini haproxy.ini</pre>
 
-After this, you are all done ! Do not forget to use some production ready database system and disable debug in a settings file. Proceed to next page, which describes how to operate with an API.
+After this, you are all done ! Do not forget to use some production ready database system and disable debug in a [settings file](https://github.com/erigones/api_haproxy/blob/master/settings.py). Proceed to next page, which describes how to operate with an API.
