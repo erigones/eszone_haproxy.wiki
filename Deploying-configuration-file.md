@@ -38,6 +38,7 @@ When both, development and production, files exists, process first renames produ
 
 After swap of files has been done, there is last step to take. We need to reload HAProxy, so it can runs with a new configuration. Assuming that bash shell is present on your machine, process tries to reload HAProxy online, storing pids of a child processes into a temporary file, so they can be loaded back after reload. Command used to accomplish this is as following:
 
-<pre>BASH_PATH HAPROXY_EXECUTABLE -f HAPROXY_CONFIG_PATH -p /var/run/haproxy-pids.pid -sf $(</var/run/haproxy-pids.pid)</pre>
+<pre>BASH_PATH HAPROXY_EXECUTABLE -f HAPROXY_CONFIG_PATH -p /var/run/haproxy-pids.pid -sf $(</var/run/haproxy-pids.pid)
+</pre>
 
 If there is no bash present, reload process defaults to a restart of HAProxy with a command defined in a directive HAPROXY_RESTART_CMD. All directives can be modified in a [settings file](https://github.com/erigones/api_haproxy/blob/master/settings.py).
