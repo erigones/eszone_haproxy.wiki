@@ -2,7 +2,7 @@
 
 It is a very good practice, to validate freshly generated template before any deploying would take an effect. Validation expects HAProxy to be installed, it would not make sense to use API for HAProxy without its previous installation.
 
-##Getting a documentation
+##Getting documentation - OPTIONS
 
 <pre>http OPTIONS http://192.168.1.10:8080/v1/haproxy/configuration/validate/</pre>
 <pre>HTTP/1.1 200 OK
@@ -25,7 +25,7 @@ Vary: Accept
 }
 </pre>
 
-##Validation
+##Validating - GET
 
 This process is designed to validate template file generated in a [previous section](https://github.com/erigones/eszone_haproxy/wiki/Generating-configuration-file) by **POST** HTTP method. To complete successfully, API view is using path to a 'haproxy' binary and a generated configuration file, both defined by directives present in a settings file located at api\_haproxy/settings.py. Directive HAPROXY_EXECUTABLE holds path to a binary, while HAPROXY_CONFIG_DEV_PATH directive stores path to a generated configuration file. 
 
