@@ -34,7 +34,30 @@ If you do not have any token created yet, you can simply generate it by an inclu
 
 We will use previously generated string 'e4f328ef-a5ec-4964-9141-65839f380c29' as our example token. You should generate your own token first as described in [early section](https://github.com/erigones/eszone_haproxy/wiki/Authentication#Authenticating) before proceeding. 
 
-To get a list of all tokens or only information about specific token, you should make request using **GET** method against URL <a>http://192.168.1.10:8080/v1/authentication-token/</a>. If you need specific token, simply append its uuid to a requested URL. Whole API calls would be as follows:
+###Retrieving tokens
 
-List of all tokens:<pre>http GET http://192.168.1.10:8080/v1/authentication-token/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
-Preview of a specific token:<pre>http GET http://192.168.1.10:8080/v1/authentication-token/e4f328ef-a5ec-4964-9141-65839f380c29 authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
+To get a list of all tokens or only information about specific token, you should make request using **GET** method against URL <a>http://192.168.1.10:8080/v1/authentication-token/</a>. If you need specific token, simply append its id to a requested URL. Whole API calls would be as follows:
+
+List of all tokens:
+<pre>http GET http://192.168.1.10:8080/v1/authentication-token/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
+
+Preview of a specific token:
+<pre>http GET http://192.168.1.10:8080/v1/authentication-token/1/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
+
+###Creating tokens
+
+Creation of a new token is handled by a method responding to **POST** request. Output of this call presents same information about newly created token as when listed with GET method. To create new token, execute following command:
+
+<pre>http POST http://192.168.1.10:8080/v1/authentication-token/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
+
+###Updating tokens
+
+Created tokens can be disabled or enabled with a help from **PUT** request. Every new token is enabled by default. If you have some reason to disable token, you can do it by running:
+
+<pre>http PUT http://192.168.1.10:8080/v1/authentication-token/2/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
+
+###Deleting tokens
+
+At last, every created token could be deleted if not needed anymore. Deleting tokens is similar process to their retrieving or updating simply replacing GET or PUT methods for a **DELETE** one. Final API call would be as follows:
+
+<pre>http DELETE http://192.168.1.10:8080/v1/authentication-token/2/ authentication.token=e4f328ef-a5ec-4964-9141-65839f380c29</pre>
