@@ -24,9 +24,20 @@ Vary: Accept
 }
 </pre>
 
-##Deploying configuration
+##Deploying configuration - POST
 
 When generated, and hopefully validated, template or configuration file is made, it is a good time to deploy it in a production. Of course, this will be nonsense if there is no HAProxy installed on your machine, so if there is non, simply install it using package manager shipped with your distribution.
 
 API call to deploy configuration file, will be called as follows:
+
 <pre>http POST http://192.168.1.10:8080/v1/haproxy/configuration/deploy/</pre>
+
+This process checks existence of a template file first. Path to this file is provided within a directive HAPROXY_CONFIG_DEV_PATH. If it succeeds, process then moves to an existence check of a currently deployed production configuration. Path to this configuration is stored inside a directive called HAPROXY_CONFIG_PATH, which by default assumes that configuration is at /etc/haproxy/haproxy.cfg.
+
+When both, development and production, files exists, process first renames production configuration file (HAPROXY_CONFIG_PATH), appending '.bak' extension at the end of a name. Then, development configuration file (HAPROXY_CONFIG_DEV_PATH) is moved to take a place of a production file, for example as a /etc/haproxy/haproxy.cfg.
+
+After swap of files has been done, there is last step to take. We need to reload HAProxy, so it can runs with a new configuration. Assuming that bash shell is present on your machine, process tries to reload HAProxy online, storing pids of a child processes into a temporary file, so they can be loaded back after reload. Command used to accomplish this is as following:
+
+<pre>BASH_PATH HAPROXY_EXECUTABLE -f HAPROXY_CONFIG_PATH -p /var/run/haproxy-pids.pid -sf $(</var/run/haproxy-pids.pid)</pre>
+
+If there is no bash present, reload process defaults to a restart of HAProxy with a command defined in a directive HAPROXY_RESTART_CMD. All directives can be modified in a [settings file](https://github.com/erigones/api_haproxy/blob/master/settings.py).
