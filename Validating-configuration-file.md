@@ -27,7 +27,7 @@ Vary: Accept
 
 ##Validating - GET
 
-This process is designed to validate template file generated in a [previous section](https://github.com/erigones/eszone_haproxy/wiki/Generating-configuration-file) by **POST** HTTP method. To complete successfully, API view is using path to a 'haproxy' binary and a generated configuration file, both defined by directives present in a settings file located at api\_haproxy/settings.py. Directive HAPROXY_EXECUTABLE holds path to a binary, while HAPROXY_CONFIG_DEV_PATH directive stores path to a generated configuration file. 
+This process is designed to validate template file generated in a [previous section](https://github.com/erigones/eszone_haproxy/wiki/Generating-configuration-file) by **POST** HTTP method. To complete successfully, API view is using path to a 'haproxy' binary and a generated configuration file, both defined by directives present in a [settings file](https://github.com/erigones/api_haproxy/blob/master/settings.py) located at api\_haproxy/settings.py. Directive HAPROXY_EXECUTABLE holds path to a binary, while HAPROXY_CONFIG_DEV_PATH directive stores path to a generated configuration file. 
 
 Besides two early mentioned directives, validation process uses a specific command to validate configuration file with combination of them both.  Final representation of a HAPROXY_VALIDATION_CMD directive will then be:
 <pre>HAPROXY_EXECUTABLE -f HAPROXY_CONFIG_DEV_PATH -c</pre>
