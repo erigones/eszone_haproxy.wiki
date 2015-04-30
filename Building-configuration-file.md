@@ -64,3 +64,9 @@ To get details of a specific section, append its checksum to a request URL:
 Every non-named section or a section with a unique name appears in a configuration file only once. If you replaced any configuration block with a newer version and wants to return to its previous version, you can simply 'touch' it, updating its modification time similalry to unix touch utility.
 
 <pre>http PUT http://192.168.1.10:8080/v1/haproxy/section/cec19923e9a3df28f2730ae5e0ff3a79/</pre>
+
+##Deleting configuration blocks - DELETE
+
+If you simply want to delete an existing configuration section, run following command:
+
+<pre>http DELETE http://192.168.1.10:8080/v1/haproxy/section/cec19923e9a3df28f2730ae5e0ff3a79/</pre>
